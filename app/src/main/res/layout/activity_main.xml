@@ -79,6 +79,12 @@
                     android:padding="25dp"
                     android:src="@drawable/gromflomite_soldier"/>
 
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="match_parent"
+                    android:background="@color/white"
+                    />
+
                 <ImageView
                     android:id="@+id/solider11"
                     android:layout_width="0dp"
@@ -104,7 +110,21 @@
                 android:orientation="horizontal">
 
                 <ImageView
-                    android:id="@+id/solider_ship20"
+                    android:id="@+id/solider20"
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:layout_weight="1"
+                    android:padding="25dp"
+                    android:src="@drawable/gromflomite_soldier"/>
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="match_parent"
+                    android:background="@color/white"
+                    />
+
+                <ImageView
+                    android:id="@+id/solider21Center"
                     android:layout_width="0dp"
                     android:layout_height="match_parent"
                     android:layout_weight="1"
@@ -112,17 +132,73 @@
                     android:src="@drawable/gromflomite_soldier"/>
 
                 <ImageView
-                    android:id="@+id/solider_ship21"
+                    android:id="@+id/solider22"
                     android:layout_width="0dp"
                     android:layout_height="match_parent"
                     android:layout_weight="1"
                     android:padding="25dp"
-                    android:src="@drawable/img_rick_and_morty_ship"
+                    android:src="@drawable/gromflomite_soldier"/>
+
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="0dp"
+                android:layout_weight="1"
+                android:orientation="horizontal">
+
+                <ImageView
+                    android:id="@+id/solider30"
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:layout_weight="1"
+                    android:padding="25dp"
+                    android:src="@drawable/gromflomite_soldier"/>
+
+                <ImageView
+                    android:id="@+id/solider31"
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:layout_weight="1"
+                    android:padding="25dp"
+                    android:src="@drawable/gromflomite_soldier"/>
+
+                <ImageView
+                    android:id="@+id/solider32"
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:layout_weight="1"
+                    android:padding="25dp"
+                    android:src="@drawable/gromflomite_soldier"/>
+
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="0dp"
+                android:layout_weight="1"
+                android:orientation="horizontal">
+
+                <ImageView
+                    android:id="@+id/solider_ship40"
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:layout_weight="1"
+                    android:padding="25dp"
+                    android:src="@drawable/gromflomite_soldier"/>
+
+                <ImageView
+                    android:id="@+id/solider_ship41"
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:layout_weight="1"
+                    android:padding="25dp"
+                    android:src="@drawable/pickle_rick_sticker"
 
                     />
 
                 <ImageView
-                    android:id="@+id/solider_ship22"
+                    android:id="@+id/solider_ship42"
                     android:layout_width="0dp"
                     android:layout_height="match_parent"
                     android:layout_weight="1"
