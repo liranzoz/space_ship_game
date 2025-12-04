@@ -24,6 +24,7 @@ class MenuActivity : AppCompatActivity() {
         showBackground()
         playSoundTheme()
         startGame()
+        showRecords()
 
     }
 
@@ -42,6 +43,13 @@ class MenuActivity : AppCompatActivity() {
     fun startGame(){
         binding.btnStartGame.setOnClickListener {
             val intent = Intent(this, MainActivity::class.java)
+            startActivity(intent)
+        }
+    }
+
+    fun showRecords(){
+        binding.btnRecords.setOnClickListener {
+            val intent = Intent(this, RecordsActivity::class.java)
             startActivity(intent)
         }
     }
