@@ -28,26 +28,26 @@ class MenuActivity : AppCompatActivity() {
 
     }
 
-    fun playSoundTheme() {
+     private fun playSoundTheme() {
         val mediaPlayer = MediaPlayer.create(this, R.raw.snd_rick_and_morty_theme_song)
         mediaPlayer.start()
     }
 
-    fun showBackground(){
+    private fun showBackground(){
         val alienImageView = binding.bkMainMenu
         Glide.with(this)
             .load(R.drawable.bk_loop_space) // השם של הקובץ ששמרת ב-drawable
             .into(alienImageView)
     }
 
-    fun startGame(){
+    private fun startGame(){
         binding.btnStartGame.setOnClickListener {
             val intent = Intent(this, MainActivity::class.java)
             startActivity(intent)
         }
     }
 
-    fun showRecords(){
+    private fun showRecords(){
         binding.btnRecords.setOnClickListener {
             val intent = Intent(this, RecordsActivity::class.java)
             startActivity(intent)

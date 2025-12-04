@@ -12,10 +12,6 @@ import java.util.Timer
 import java.util.TimerTask
 
 
-
-
-
-
 class MainActivity : AppCompatActivity() {
     val ROWS = 5
     val COLS = 3
@@ -23,6 +19,7 @@ class MainActivity : AppCompatActivity() {
     lateinit var gameMatrix: Array<Array<ImageView?>?>
 
     private lateinit var binding: ActivityMainBinding
+    var lives = 3
 
     var currentCol: Int = -1
     var currentRow: Int = -1
@@ -42,7 +39,7 @@ class MainActivity : AppCompatActivity() {
         movementButtons()
 
     }
-    fun showBackground(){
+    private fun showBackground(){
         val alienImageView = binding.bkGame
         Glide.with(this)
             .load(R.drawable.bk_loop_space) // השם של הקובץ ששמרת ב-drawable
