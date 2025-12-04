@@ -9,9 +9,10 @@
     tools:context=".MainActivity">
 
     <ImageView
+        android:id="@+id/bkGame"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
-        android:src="@drawable/img_galaxy"
+        android:src="@drawable/bk_loop_space"
         android:scaleType="fitXY"
         />
 

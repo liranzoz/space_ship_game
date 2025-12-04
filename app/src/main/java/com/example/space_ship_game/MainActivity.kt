@@ -24,8 +24,8 @@ class MainActivity : AppCompatActivity() {
 
     private lateinit var binding: ActivityMainBinding
 
-    var currentCol: Int = -1 // איזו עמודה נבחרה (0, 1 או 2)
-    var currentRow: Int = -1 // באיזו שורה החייזר כרגע
+    var currentCol: Int = -1
+    var currentRow: Int = -1
     lateinit var gameTimer: Timer
     lateinit var random: Random
 
@@ -35,17 +35,22 @@ class MainActivity : AppCompatActivity() {
         setContentView(R.layout.activity_main)
         binding = ActivityMainBinding.inflate(layoutInflater)
         setContentView(binding.root)
+        showBackground()
         matrixInit()
         showPlayerAvatar()
         startFalling()
-
+        movementButtons()
 
     }
-
-    private fun showPlayerAvatar(){
-        val alienImageView = binding.soliderShip41
+    fun showBackground(){
+        val alienImageView = binding.bkGame
         Glide.with(this)
-            .load(R.drawable.pickle_rick_sticker) // השם של הקובץ ששמרת ב-drawable
+            .load(R.drawable.bk_loop_space) // השם של הקובץ ששמרת ב-drawable
+            .into(alienImageView)
+    }
+    private fun showPlayerAvatar(alienImageView: ImageView = binding.soliderShip41){
+        Glide.with(this)
+            .load(R.drawable.pickle_rick_sticker)
             .into(alienImageView)
     }
 
@@ -78,17 +83,12 @@ class MainActivity : AppCompatActivity() {
 
     private fun startFalling() {
         random = Random()
-        // 1. הגרלת עמודה
-        currentCol = random.nextInt(3) // יחזיר 0, 1 או 2
-        currentRow = 0 // מתחילים מהשורה הראשונה למעלה
+        currentCol = random.nextInt(3)
+        currentRow = 0
 
-
-        // 2. הפעלת הטיימר
         gameTimer = Timer()
         gameTimer.schedule(object : TimerTask() {
             override fun run() {
-                // הריצה של הטיימר היא ברקע (Thread נפרד)
-                // חייבים לחזור ל-Main Thread כדי לגעת ב-UI
                 runOnUiThread(object : Runnable {
                     override fun run() {
                         updateAlienPosition()
@@ -115,9 +115,33 @@ class MainActivity : AppCompatActivity() {
     }
 
     private  fun movementButtons(){
-        binding.btnArrowLeft.setOnClickListener {}
-
-
-        binding.btnArrowRight.setOnClickListener {}
+        binding.btnArrowLeft.setOnClickListener {moveShip(-1)}
+        binding.btnArrowRight.setOnClickListener {moveShip(1)}
     }
+
+    private fun moveShip(direction: Int) {
+        val newCol = shipCol + direction
+
+        if (newCol < 0 || newCol > 2) {
+            return
+        }
+
+        gameMatrix[4]?.get(shipCol)?.visibility = View.INVISIBLE
+        shipCol = newCol
+        updateSoliderPic(shipCol)
+        gameMatrix[4]?.get(shipCol)?.visibility = View.VISIBLE
+
+    }
+
+    private fun updateSoliderPic(shipCol : Int) {
+        if (shipCol == 0){
+            showPlayerAvatar(binding.soliderShip40)
+//           .setImageResource(R.drawable.pickle_rick_sticker)
+        }
+        else{
+            showPlayerAvatar(binding.soliderShip42)
+//            .setImageResource(R.drawable.pickle_rick_sticker)
+        }
+    }
+
 }
