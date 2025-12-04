@@ -1,5 +1,6 @@
 package com.example.space_ship_game
 
+import android.content.Intent
 import android.os.Bundle
 import android.view.View
 import android.widget.ImageView
@@ -91,6 +92,15 @@ class MainActivity : AppCompatActivity() {
                             gameMatrix[currentRow - 1]?.get(currentCol)?.setVisibility(View.INVISIBLE);
                         }
 
+                        if (currentRow == 4 && currentCol == shipCol){
+                            lives--
+                            gameTimer.cancel()
+                            isGameRunning = false
+                            gameMatrix[currentRow]?.get(currentCol)?.setImageResource(R.drawable.gromflomite_soldier)
+                            gameMatrix[currentRow]?.get(currentCol)?.visibility = View.VISIBLE
+                            return
+                        }
+
                         if (currentRow >= 5) {
                             gameTimer.cancel()
                             return;
@@ -159,10 +169,15 @@ class MainActivity : AppCompatActivity() {
         }
 
         builder.setNegativeButton("Exit to menu") { _, _ ->
-            finish()
+            val intent = Intent(this, MenuActivity::class.java)
+            startActivity(intent)
         }
 
         builder.show()
+    }
+
+    private fun isGameEnded(){
+
     }
 
     private fun restartGame() {
