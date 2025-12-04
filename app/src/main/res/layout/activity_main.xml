@@ -21,6 +21,40 @@
         android:orientation="vertical">
 
         <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:layout_marginTop="15dp"
+            android:layout_marginStart="10dp">
+
+            <androidx.appcompat.widget.AppCompatImageButton
+                android:id="@+id/icHeart1"
+                android:layout_width="35dp"
+                android:layout_height="35dp"
+                android:scaleType="fitCenter"
+                android:src="@drawable/ic_heart"
+                android:background="#00000000"/>
+
+            <androidx.appcompat.widget.AppCompatImageButton
+                android:id="@+id/icHeart2"
+                android:layout_width="35dp"
+                android:layout_height="35dp"
+                android:scaleType="fitCenter"
+                android:src="@drawable/ic_heart"
+                android:background="#00000000"/>
+
+            <androidx.appcompat.widget.AppCompatImageButton
+                android:id="@+id/icHeart3"
+                android:layout_width="35dp"
+                android:layout_height="35dp"
+                android:scaleType="fitCenter"
+                android:src="@drawable/ic_heart"
+                android:background="#00000000"/>
+
+
+        </LinearLayout>
+
+        <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="0dp"
             android:layout_weight="100"
@@ -221,7 +255,7 @@
 
 
             <com.google.android.material.button.MaterialButton
-                android:id="@+id/icArrowLeft"
+                android:id="@+id/btnArrowLeft"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:background="#00FFFFFF"
@@ -238,7 +272,7 @@
                 android:layout_weight="1"   />
 
             <com.google.android.material.button.MaterialButton
-                android:id="@+id/icArrowRight"
+                android:id="@+id/btnArrowRight"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:background="#00FFFFFF"
