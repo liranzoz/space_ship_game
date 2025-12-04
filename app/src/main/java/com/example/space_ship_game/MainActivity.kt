@@ -25,6 +25,7 @@ class MainActivity : AppCompatActivity() {
     var currentRow: Int = -1
     lateinit var gameTimer: Timer
     lateinit var random: Random
+    var isGameRunning : Boolean = true
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -69,13 +70,7 @@ class MainActivity : AppCompatActivity() {
         gameMatrix[4]?.set(1, binding.soliderShip41);
         gameMatrix[4]?.set(2, binding.soliderShip42);
 
-        for (row in gameMatrix) {
-            row?.forEach { imageView ->
-                if (imageView != gameMatrix[4]?.get(1)) {
-                    imageView?.visibility = View.INVISIBLE
-                }
-            }
-        }
+        restartMatrix()
     }
 
     private fun startFalling() {
@@ -141,4 +136,54 @@ class MainActivity : AppCompatActivity() {
         }
     }
 
+    private fun updateLivesUI() {
+        if (lives == 3){
+            binding.icHeart3.visibility = View.VISIBLE
+            binding.icHeart2.visibility = View.VISIBLE
+            binding.icHeart1.visibility = View.VISIBLE
+        }
+
+        if (lives < 3) binding.icHeart3.visibility = View.INVISIBLE
+        if (lives < 2) binding.icHeart2.visibility = View.INVISIBLE
+        if (lives < 1) binding.icHeart1.visibility = View.INVISIBLE
+    }
+
+    private fun showGameOverDialog() {
+        val builder = android.app.AlertDialog.Builder(this)
+        builder.setTitle("Game Over!")
+        builder.setMessage("What would you like to do?")
+        builder.setCancelable(false)
+
+        builder.setPositiveButton("Restart") { _, _ ->
+            restartGame()
+        }
+
+        builder.setNegativeButton("Exit to menu") { _, _ ->
+            finish()
+        }
+
+        builder.show()
+    }
+
+    private fun restartGame() {
+        lives = 3
+        updateLivesUI()
+        restartMatrix()
+        isGameRunning = true
+        startFalling()
+    }
+
+    private fun restartMatrix(){
+        for (row in gameMatrix) {
+            row?.forEach { imageView ->
+                if (imageView != gameMatrix[4]?.get(shipCol)) {
+                    imageView?.visibility = View.INVISIBLE
+                }
+            }
+        }
+
+    }
+
 }
+
+
