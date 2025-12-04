@@ -1,5 +1,7 @@
 package com.example.space_ship_game
 
+import android.content.Intent
+import android.media.MediaPlayer
 import android.os.Bundle
 import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
@@ -17,18 +19,31 @@ class MenuActivity : AppCompatActivity() {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
         setContentView(R.layout.main_menu)
-//        ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main)) { v, insets ->
-//            val systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
-//            v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom)
-//            insets
-//        }
         binding = MainMenuBinding.inflate(layoutInflater)
         setContentView(binding.root)
+        showBackground()
+        playSoundTheme()
+        startGame()
 
+    }
+
+    fun playSoundTheme() {
+        val mediaPlayer = MediaPlayer.create(this, R.raw.snd_rick_and_morty_theme_song)
+        mediaPlayer.start()
+    }
+
+    fun showBackground(){
         val alienImageView = binding.bkMainMenu
-
         Glide.with(this)
             .load(R.drawable.bk_loop_space) // השם של הקובץ ששמרת ב-drawable
             .into(alienImageView)
     }
+
+    fun startGame(){
+        binding.btnStartGame.setOnClickListener {
+            val intent = Intent(this, MainActivity::class.java)
+            startActivity(intent)
+        }
+    }
 }
+

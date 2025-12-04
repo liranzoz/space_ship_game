@@ -50,12 +50,14 @@
 
 
             <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnStartGame"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:text="Start Game"
                 app:backgroundTint="#00AB25" />
 
             <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnRecords"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:text="Records"
