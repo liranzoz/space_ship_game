@@ -21,7 +21,7 @@ class MainActivity : AppCompatActivity() {
 
     private lateinit var binding: ActivityMainBinding
     var lives = 3
-
+    var score = 0
     var currentCol: Int = -1
     var currentRow: Int = -1
     lateinit var gameTimer: Timer
@@ -92,22 +92,36 @@ class MainActivity : AppCompatActivity() {
                             gameMatrix[currentRow - 1]?.get(currentCol)?.setVisibility(View.INVISIBLE);
                         }
 
-                        if (currentRow == 4 && currentCol == shipCol){
+                        if (currentRow == 4 && currentCol == shipCol){ // hit
                             lives--
+                            updateLivesUI()
                             gameTimer.cancel()
                             isGameRunning = false
                             gameMatrix[currentRow]?.get(currentCol)?.setImageResource(R.drawable.gromflomite_soldier)
                             gameMatrix[currentRow]?.get(currentCol)?.visibility = View.VISIBLE
+                            if (isGameEnded()){
+                                showGameOverDialog()
+                            }else{
+                                startFalling()
+                                return
+                            }
+                        }
+
+                        if (currentRow >= 5) { //not hit
+                            score++
+                            updateScoreUI()
+                            gameTimer.cancel()
+                            startFalling()
                             return
                         }
 
-                        if (currentRow >= 5) {
-                            gameTimer.cancel()
-                            return;
-                        }
+                        //gameMatrix[currentRow]?.get(currentCol)?.setVisibility(View.VISIBLE)
+                        val currentCell = gameMatrix[currentRow]?.get(currentCol)
 
-                        gameMatrix[currentRow]?.get(currentCol)?.setVisibility(View.VISIBLE)
+                        // חובה להחזיר את התמונה למצב "רגיל" למקרה שבסיבוב הקודם היה כאן חייל/פיצוץ!
+                        currentCell?.setImageResource(R.drawable.gromflomite_soldier) // <--- תוסיף את זה!
 
+                        currentCell?.setVisibility(View.VISIBLE)
                         currentRow++
 
                     }
@@ -176,8 +190,11 @@ class MainActivity : AppCompatActivity() {
         builder.show()
     }
 
-    private fun isGameEnded(){
-
+    private fun isGameEnded() : Boolean{
+        if (!isGameRunning && lives == 0){
+            return true
+        }
+        return false
     }
 
     private fun restartGame() {
@@ -197,6 +214,10 @@ class MainActivity : AppCompatActivity() {
             }
         }
 
+    }
+
+    private fun updateScoreUI(){
+        binding.scoreCounter.text = score.toString()
     }
 
 }

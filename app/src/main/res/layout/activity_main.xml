@@ -19,41 +19,93 @@
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="match_parent"
-        android:orientation="vertical">
+        android:orientation="vertical"
+        android:gravity=""
+        >
 
         <LinearLayout
-            android:layout_width="wrap_content"
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:orientation="horizontal"
-            android:layout_marginTop="20dp"
-            android:layout_marginStart="20dp">
+            android:orientation="horizontal">
 
-            <androidx.appcompat.widget.AppCompatImageButton
-                android:id="@+id/icHeart1"
-                android:layout_width="35dp"
-                android:layout_height="35dp"
-                android:scaleType="fitCenter"
-                android:src="@drawable/ic_heart"
-                android:background="#00000000"/>
+            <LinearLayout
+                android:id="@+id/heartSection"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:layout_marginTop="20dp"
+                android:layout_marginStart="20dp">
 
-            <androidx.appcompat.widget.AppCompatImageButton
-                android:id="@+id/icHeart2"
-                android:layout_width="35dp"
-                android:layout_height="35dp"
-                android:scaleType="fitCenter"
-                android:src="@drawable/ic_heart"
-                android:background="#00000000"/>
+                <androidx.appcompat.widget.AppCompatImageButton
+                    android:id="@+id/icHeart1"
+                    android:layout_width="35dp"
+                    android:layout_height="35dp"
+                    android:scaleType="fitCenter"
+                    android:src="@drawable/ic_heart"
+                    android:background="#00000000"/>
 
-            <androidx.appcompat.widget.AppCompatImageButton
-                android:id="@+id/icHeart3"
-                android:layout_width="35dp"
-                android:layout_height="35dp"
-                android:scaleType="fitCenter"
-                android:src="@drawable/ic_heart"
-                android:background="#00000000"/>
+                <androidx.appcompat.widget.AppCompatImageButton
+                    android:id="@+id/icHeart2"
+                    android:layout_width="35dp"
+                    android:layout_height="35dp"
+                    android:scaleType="fitCenter"
+                    android:src="@drawable/ic_heart"
+                    android:background="#00000000"/>
 
+                <androidx.appcompat.widget.AppCompatImageButton
+                    android:id="@+id/icHeart3"
+                    android:layout_width="35dp"
+                    android:layout_height="35dp"
+                    android:scaleType="fitCenter"
+                    android:src="@drawable/ic_heart"
+                    android:background="#00000000"/>
+
+
+            </LinearLayout>
+
+
+            <View
+                android:id="@+id/baznatScoreAndHearts"
+                android:layout_width="0dp"
+                android:layout_height="0dp"
+                android:layout_weight="1"   />
+
+
+            <LinearLayout
+                android:id="@+id/scoreSection"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="bottom"
+                >
+
+                <androidx.appcompat.widget.AppCompatTextView
+                    android:id="@+id/scoreText"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Score:"
+                    android:textColor="@color/white"
+                    android:textSize="30dp"
+                    />
+
+                <androidx.appcompat.widget.AppCompatTextView
+                    android:id="@+id/scoreCounter"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="00"
+                    android:textColor="@color/white"
+                    android:textSize="30sp"
+                    android:layout_marginLeft="5dp"
+                    android:layout_marginEnd="20dp"
+                    />
+
+
+            </LinearLayout>
 
         </LinearLayout>
+
+
+
+
 
         <LinearLayout
             android:layout_width="match_parent"
@@ -220,7 +272,7 @@
                     android:layout_height="match_parent"
                     android:layout_weight="1"
                     android:padding="25dp"
-                    android:src="@drawable/gromflomite_soldier"/>
+                    android:src="@drawable/pickle_rick_sticker"/>
 
                 <ImageView
                     android:id="@+id/solider_ship41"
@@ -238,7 +290,7 @@
                     android:layout_height="match_parent"
                     android:layout_weight="1"
                     android:padding="25dp"
-                    android:src="@drawable/gromflomite_soldier" />
+                    android:src="@drawable/pickle_rick_sticker" />
 
 
             </LinearLayout>
