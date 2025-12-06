@@ -88,8 +88,13 @@ class MainActivity : AppCompatActivity() {
                     }
 
                     private fun updateAlienPosition() {
-                        if (currentRow > 0) {
-                            gameMatrix[currentRow - 1]?.get(currentCol)?.setVisibility(View.INVISIBLE);
+                        var prevRow : Int = 0
+                             if (currentRow > 0) {
+                            prevRow = currentRow - 1
+                        }
+
+                        if (prevRow != 4 || currentCol != shipCol) {
+                            gameMatrix[prevRow]?.get(currentCol)?.visibility = View.INVISIBLE
                         }
 
                         if (currentRow == 4 && currentCol == shipCol){ // hit
@@ -97,14 +102,15 @@ class MainActivity : AppCompatActivity() {
                             updateLivesUI()
                             gameTimer.cancel()
                             isGameRunning = false
-                            gameMatrix[currentRow]?.get(currentCol)?.setImageResource(R.drawable.gromflomite_soldier)
+                            gameMatrix[currentRow]?.get(currentCol)?.setImageResource(R.drawable.pickle_rick_sticker)
                             gameMatrix[currentRow]?.get(currentCol)?.visibility = View.VISIBLE
                             if (isGameEnded()){
                                 showGameOverDialog()
                             }else{
                                 startFalling()
-                                return
+
                             }
+                            return
                         }
 
                         if (currentRow >= 5) { //not hit
@@ -118,8 +124,12 @@ class MainActivity : AppCompatActivity() {
                         //gameMatrix[currentRow]?.get(currentCol)?.setVisibility(View.VISIBLE)
                         val currentCell = gameMatrix[currentRow]?.get(currentCol)
 
-                        // חובה להחזיר את התמונה למצב "רגיל" למקרה שבסיבוב הקודם היה כאן חייל/פיצוץ!
-                        currentCell?.setImageResource(R.drawable.gromflomite_soldier) // <--- תוסיף את זה!
+                        if (currentRow == 4 && currentCol == shipCol){
+                            currentCell?.setImageResource(R.drawable.pickle_rick_sticker)
+                        }else{
+                            currentCell?.setImageResource(R.drawable.gromflomite_soldier)
+                        }
+
 
                         currentCell?.setVisibility(View.VISIBLE)
                         currentRow++
@@ -154,9 +164,13 @@ class MainActivity : AppCompatActivity() {
             showPlayerAvatar(binding.soliderShip40)
 //           .setImageResource(R.drawable.pickle_rick_sticker)
         }
-        else{
+        if (shipCol == 1){
+            showPlayerAvatar(binding.soliderShip41)
+//           .setImageResource(R.drawable.pickle_rick_sticker)
+        }
+        if (shipCol == 2){
             showPlayerAvatar(binding.soliderShip42)
-//            .setImageResource(R.drawable.pickle_rick_sticker)
+//           .setImageResource(R.drawable.pickle_rick_sticker)
         }
     }
 
@@ -199,6 +213,8 @@ class MainActivity : AppCompatActivity() {
 
     private fun restartGame() {
         lives = 3
+        score = 0
+        updateScoreUI()
         updateLivesUI()
         restartMatrix()
         isGameRunning = true
