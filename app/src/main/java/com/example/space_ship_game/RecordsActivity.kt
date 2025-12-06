@@ -20,6 +20,7 @@ class RecordsActivity : AppCompatActivity() {
         setContentView(R.layout.activity_records)
         binding = ActivityRecordsBinding.inflate(layoutInflater)
         setContentView(binding.root)
+        MusicManager.init(this)
         backToMenu()
         showBackground()
     }

@@ -21,17 +21,18 @@ class MenuActivity : AppCompatActivity() {
         setContentView(R.layout.main_menu)
         binding = MainMenuBinding.inflate(layoutInflater)
         setContentView(binding.root)
+        MusicManager.init(this)
         showBackground()
-        playSoundTheme()
+        MusicManager.startThemeSound(R.raw.snd_rick_and_morty_theme_song)
         startGame()
         showRecords()
-
     }
 
-     private fun playSoundTheme() {
-        val mediaPlayer = MediaPlayer.create(this, R.raw.snd_rick_and_morty_theme_song)
-        mediaPlayer.start()
+    override fun onStop() {
+        super.onStop()
+        MusicManager.onActivityStop()
     }
+
 
     private fun showBackground(){
         val alienImageView = binding.bkMainMenu

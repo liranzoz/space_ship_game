@@ -49,6 +49,7 @@ class MainActivity : AppCompatActivity() {
         movementButtons()
 
     }
+
     private fun showBackground(){
         val alienImageView = binding.bkGame
         Glide.with(this)
