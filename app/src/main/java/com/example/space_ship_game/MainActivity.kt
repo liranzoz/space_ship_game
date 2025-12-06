@@ -1,10 +1,17 @@
 package com.example.space_ship_game
 
+import android.Manifest
+import android.content.Context
 import android.content.Intent
+import android.os.Build
 import android.os.Bundle
+import android.os.VibrationEffect
+import android.os.Vibrator
+import android.view.HapticFeedbackConstants
 import android.view.View
 import android.widget.ImageView
 import androidx.activity.enableEdgeToEdge
+import androidx.annotation.RequiresPermission
 import androidx.appcompat.app.AppCompatActivity
 import com.bumptech.glide.Glide
 import com.example.space_ship_game.databinding.ActivityMainBinding
@@ -18,7 +25,6 @@ class MainActivity : AppCompatActivity() {
     val COLS = 3
     var shipCol = 1
     lateinit var gameMatrix: Array<Array<ImageView?>?>
-
     private lateinit var binding: ActivityMainBinding
     var lives = 3
     var score = 0
@@ -27,6 +33,8 @@ class MainActivity : AppCompatActivity() {
     lateinit var gameTimer: Timer
     lateinit var random: Random
     var isGameRunning : Boolean = true
+
+    lateinit var vibrate : Vibrator
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -99,6 +107,7 @@ class MainActivity : AppCompatActivity() {
 
                         if (currentRow == 4 && currentCol == shipCol){ // hit
                             lives--
+                            vibrate()
                             updateLivesUI()
                             gameTimer.cancel()
                             isGameRunning = false
@@ -236,6 +245,14 @@ class MainActivity : AppCompatActivity() {
         binding.scoreCounter.text = score.toString()
     }
 
+    @RequiresPermission(Manifest.permission.VIBRATE)
+    private fun vibrate() {
+        if (Build.VERSION.SDK_INT >= 26) {
+            (this.getSystemService(VIBRATOR_SERVICE) as Vibrator).vibrate(VibrationEffect.createOneShot(150, VibrationEffect.DEFAULT_AMPLITUDE))
+        } else {
+            (this.getSystemService(VIBRATOR_SERVICE) as Vibrator).vibrate(150)
+        }
+    }
 }
 
 
