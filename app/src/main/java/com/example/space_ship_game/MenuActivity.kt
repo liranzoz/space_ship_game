@@ -23,14 +23,14 @@ class MenuActivity : AppCompatActivity() {
         setContentView(binding.root)
         MusicManager.init(this)
         showBackground()
-        MusicManager.startThemeSound(R.raw.snd_rick_and_morty_theme_song)
+        MusicManager.addActivity(R.raw.snd_rick_and_morty_theme_song)
         startGame()
         showRecords()
     }
 
     override fun onStop() {
         super.onStop()
-        MusicManager.onActivityStop()
+
     }
 
 

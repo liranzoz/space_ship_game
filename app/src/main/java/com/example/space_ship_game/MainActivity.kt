@@ -34,14 +34,13 @@ class MainActivity : AppCompatActivity() {
     lateinit var random: Random
     var isGameRunning : Boolean = true
 
-    lateinit var vibrate : Vibrator
-
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
         setContentView(R.layout.activity_main)
         binding = ActivityMainBinding.inflate(layoutInflater)
         setContentView(binding.root)
+        MusicManager.stopThemeSound()
         showBackground()
         matrixInit()
         showPlayerAvatar()

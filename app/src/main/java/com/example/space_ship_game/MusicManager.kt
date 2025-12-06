@@ -5,41 +5,36 @@ import android.media.MediaPlayer
 
 object MusicManager {
 
-    private lateinit var themeSound: MediaPlayer
+    private var themeSound: MediaPlayer? = null
     private var activityCounter = 0
     private lateinit var appContext : Context
 
     fun init(context: Context){
         appContext = context.applicationContext
-        activityCounter++
     }
 
     fun startThemeSound(musicResId: Int) {
         themeSound = MediaPlayer.create(appContext,(musicResId))
-        themeSound.start()
-        themeSound.isLooping = true
-
-//        if (mediaPlayer == null) {
-//            mediaPlayer = MediaPlayer.create(context, musicResId)
-//            mediaPlayer?.isLooping = true
-//            mediaPlayer?.start()
-//        } else {
-//            if (mediaPlayer?.isPlaying == false) {
-//                mediaPlayer?.start()
-//            }
-//        }
+        themeSound?.start()
+        themeSound?.isLooping = true
     }
     fun stopThemeSound(){
-        if (themeSound.isPlaying) {
-            themeSound.pause()
+        themeSound?.pause()
+        themeSound?.release()
+        themeSound = null
         }
-    }
 
-    fun onActivityStop() {
+    fun addActivity(musicResId: Int){
+        if (activityCounter == 0) {
+            startThemeSound(musicResId)
+        }
+        activityCounter++
+    }
+    fun stopActivity() {
         activityCounter--
         if (activityCounter == 0) {
-            themeSound.pause()
+            themeSound?.pause()
         }
-        themeSound.release()
+
     }
 }
