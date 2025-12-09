@@ -40,8 +40,8 @@ class MainActivity : AppCompatActivity() {
         setContentView(R.layout.activity_main)
         binding = ActivityMainBinding.inflate(layoutInflater)
         setContentView(binding.root)
-        MusicManager.stopThemeSound()
-        MusicManager.startThemeSound(R.raw.get_shwifty)
+        SoundManager.stopBackgroundMusic()
+        SoundManager.startBackgroundMusic(R.raw.get_shwifty)
         showBackground()
         matrixInit()
         showPlayerAvatar()
@@ -52,9 +52,7 @@ class MainActivity : AppCompatActivity() {
 
     private fun showBackground(){
         val alienImageView = binding.bkGame
-        Glide.with(this)
-            .load(R.drawable.bk_loop_space) // השם של הקובץ ששמרת ב-drawable
-            .into(alienImageView)
+        Glide.with(this).load(R.drawable.bk_loop_space).into(alienImageView)
     }
     private fun showPlayerAvatar(alienImageView: ImageView = binding.soliderShip41){
         Glide.with(this)
@@ -116,9 +114,10 @@ class MainActivity : AppCompatActivity() {
                             gameMatrix[currentRow]?.get(currentCol)?.visibility = View.VISIBLE
                             if (isGameEnded()){
                                 showGameOverDialog()
+                                SoundManager.pauseBackgroundMusic()
+                                SoundManager.playSound(R.raw.wubalubadubdub)
                             }else{
                                 startFalling()
-
                             }
                             return
                         }
@@ -209,6 +208,9 @@ class MainActivity : AppCompatActivity() {
         builder.setNegativeButton("Exit to menu") { _, _ ->
             val intent = Intent(this, MenuActivity::class.java)
             startActivity(intent)
+            SoundManager.stopBackgroundMusic()
+            SoundManager.startBackgroundMusic(R.raw.snd_rick_and_morty_theme_song)
+
 
         }
 

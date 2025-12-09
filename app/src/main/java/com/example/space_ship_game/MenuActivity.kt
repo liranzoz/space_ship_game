@@ -21,9 +21,9 @@ class MenuActivity : AppCompatActivity() {
         setContentView(R.layout.main_menu)
         binding = MainMenuBinding.inflate(layoutInflater)
         setContentView(binding.root)
-        MusicManager.init(this)
+        SoundManager.init(this)
+        SoundManager.startBackgroundMusic(R.raw.snd_rick_and_morty_theme_song)
         showBackground()
-        MusicManager.addActivity(R.raw.snd_rick_and_morty_theme_song)
         startGame()
         showRecords()
     }

@@ -3,38 +3,61 @@ package com.example.space_ship_game
 import android.content.Context
 import android.media.MediaPlayer
 
-object MusicManager {
+object SoundManager {
 
-    private var themeSound: MediaPlayer? = null
-    private var activityCounter = 0
-    private lateinit var appContext : Context
+    private var backgroundMediaPlayer: MediaPlayer? = null
+    private lateinit var appContext: Context
+    private var isMusicEnabled = true
 
-    fun init(context: Context){
+    fun init(context: Context) {
         appContext = context.applicationContext
     }
 
-    fun startThemeSound(musicResId: Int) {
-        themeSound = MediaPlayer.create(appContext,(musicResId))
-        themeSound?.start()
-        themeSound?.isLooping = true
+    fun playSound(resId: Int) {
+        if (!isMusicEnabled) return
+        val tempMediaPlayer = MediaPlayer.create(appContext, resId)
+        tempMediaPlayer.setOnCompletionListener { mp -> mp.release() }
+        tempMediaPlayer.start()
     }
-    fun stopThemeSound(){
-        themeSound?.pause()
-        themeSound?.release()
-        themeSound = null
-        }
 
-    fun addActivity(musicResId: Int){
-        if (activityCounter == 0) {
-            startThemeSound(musicResId)
+    fun startBackgroundMusic(resId: Int) {
+        if (backgroundMediaPlayer != null && backgroundMediaPlayer!!.isPlaying) return
+
+        stopBackgroundMusic()
+
+        backgroundMediaPlayer = MediaPlayer.create(appContext, resId)
+        backgroundMediaPlayer?.isLooping = true
+        backgroundMediaPlayer?.setVolume(1f, 1f)
+
+        if (isMusicEnabled) {
+            backgroundMediaPlayer?.start()
         }
-        activityCounter++
     }
-    fun stopActivity() {
-        activityCounter--
-        if (activityCounter == 0) {
-            themeSound?.pause()
-        }
 
+    fun pauseBackgroundMusic() {
+        if (backgroundMediaPlayer != null && backgroundMediaPlayer!!.isPlaying) {
+            backgroundMediaPlayer?.pause()
+        }
+    }
+
+    fun resumeBackgroundMusic() {
+        if (backgroundMediaPlayer != null && !backgroundMediaPlayer!!.isPlaying && isMusicEnabled) {
+            backgroundMediaPlayer?.start()
+        }
+    }
+
+    fun stopBackgroundMusic() {
+        backgroundMediaPlayer?.stop()
+        backgroundMediaPlayer?.release()
+        backgroundMediaPlayer = null
+    }
+
+    fun toggleSound(enable: Boolean) {
+        isMusicEnabled = enable
+        if (!enable) {
+            pauseBackgroundMusic()
+        } else {
+            resumeBackgroundMusic()
+        }
     }
 }
