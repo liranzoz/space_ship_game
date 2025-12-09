@@ -37,7 +37,7 @@ class MenuActivity : AppCompatActivity() {
     private fun showBackground(){
         val alienImageView = binding.bkMainMenu
         Glide.with(this)
-            .load(R.drawable.bk_loop_space) // השם של הקובץ ששמרת ב-drawable
+            .load(R.drawable.bk_loop_space)
             .into(alienImageView)
     }
 

@@ -197,8 +197,8 @@ class MainActivity : AppCompatActivity() {
 
     private fun showGameOverDialog() {
         val builder = android.app.AlertDialog.Builder(this)
-        builder.setTitle("Game Over!")
-        builder.setMessage("What would you like to do?")
+        builder.setTitle("wabbalabbadubdub!")
+        builder.setMessage("Game Over! What would you like to do?")
         builder.setCancelable(false)
 
         builder.setPositiveButton("Restart") { _, _ ->
@@ -210,10 +210,7 @@ class MainActivity : AppCompatActivity() {
             startActivity(intent)
             SoundManager.stopBackgroundMusic()
             SoundManager.startBackgroundMusic(R.raw.snd_rick_and_morty_theme_song)
-
-
         }
-
         builder.show()
     }
 

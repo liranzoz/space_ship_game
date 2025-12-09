@@ -27,7 +27,7 @@ class RecordsActivity : AppCompatActivity() {
     fun showBackground(){
         val alienImageView = binding.bkRecords
         Glide.with(this)
-            .load(R.drawable.bk_loop_space) // השם של הקובץ ששמרת ב-drawable
+            .load(R.drawable.bk_loop_space)
             .into(alienImageView)
     }
 
