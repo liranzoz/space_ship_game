@@ -41,6 +41,7 @@ class MainActivity : AppCompatActivity() {
         binding = ActivityMainBinding.inflate(layoutInflater)
         setContentView(binding.root)
         MusicManager.stopThemeSound()
+        MusicManager.startThemeSound(R.raw.get_shwifty)
         showBackground()
         matrixInit()
         showPlayerAvatar()
@@ -98,7 +99,7 @@ class MainActivity : AppCompatActivity() {
                     private fun updateAlienPosition() {
                         var prevRow : Int = 0
                              if (currentRow > 0) {
-                            prevRow = currentRow - 1
+                                prevRow = currentRow - 1
                         }
 
                         if (prevRow != 4 || currentCol != shipCol) {
@@ -146,7 +147,7 @@ class MainActivity : AppCompatActivity() {
                     }
                 })
             }
-        }, 0, 1000)
+        }, 0, 700)
     }
 
     private  fun movementButtons(){
@@ -208,6 +209,7 @@ class MainActivity : AppCompatActivity() {
         builder.setNegativeButton("Exit to menu") { _, _ ->
             val intent = Intent(this, MenuActivity::class.java)
             startActivity(intent)
+
         }
 
         builder.show()
