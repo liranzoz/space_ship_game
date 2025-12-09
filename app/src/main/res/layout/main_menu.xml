@@ -63,10 +63,6 @@
                 android:text="Records"
                 app:backgroundTint="#26DEC3" />
 
-            <com.google.android.material.button.MaterialButton
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                app:backgroundTint="#00AB25" />
 
         </androidx.appcompat.widget.LinearLayoutCompat>
 
