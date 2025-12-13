@@ -28,11 +28,6 @@ class MenuActivity : AppCompatActivity() {
         showRecords()
     }
 
-    override fun onStop() {
-        super.onStop()
-
-    }
-
 
     private fun showBackground(){
         val alienImageView = binding.bkMainMenu
